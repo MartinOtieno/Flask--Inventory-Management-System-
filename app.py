@@ -3,22 +3,14 @@ from services import fetch_product   # 👈 import your API function
 
 app = Flask(__name__)
 
-# Mock database
 inventory = []
 current_id = 1
 
-
-# =========================
-# GET ALL ITEMS
-# =========================
 @app.route('/inventory', methods=['GET'])
 def get_inventory():
     return jsonify(inventory)
 
 
-# =========================
-# GET SINGLE ITEM
-# =========================
 @app.route('/inventory/<int:item_id>', methods=['GET'])
 def get_item(item_id):
     for item in inventory:
@@ -28,9 +20,6 @@ def get_item(item_id):
     return jsonify({"error": "Item not found"}), 404
 
 
-# =========================
-# ADD ITEM
-# =========================
 @app.route('/inventory', methods=['POST'])
 def add_item():
     global current_id
@@ -58,10 +47,6 @@ def add_item():
 
     return jsonify(new_item), 201
 
-
-# =========================
-# UPDATE ITEM
-# =========================
 @app.route('/inventory/<int:item_id>', methods=['PATCH'])
 def update_item(item_id):
     data = request.json
@@ -76,9 +61,6 @@ def update_item(item_id):
     return jsonify({"error": "Item not found"}), 404
 
 
-# =========================
-# DELETE ITEM
-# =========================
 @app.route('/inventory/<int:item_id>', methods=['DELETE'])
 def delete_item(item_id):
     global inventory
@@ -87,9 +69,5 @@ def delete_item(item_id):
 
     return jsonify({"message": "Item deleted"})
 
-
-# =========================
-# RUN SERVER
-# =========================
 if __name__ == '__main__':
     app.run(debug=True)
